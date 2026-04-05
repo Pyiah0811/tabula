@@ -1,0 +1,51 @@
+body{
+    margin:0;
+    height:100vh;
+
+    /* background image */
+    background-image:url("images/school.png");
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+}
+
+/* menu container */
+.menu{
+    margin-left:80px;
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+/* pixel buttons */
+button{
+
+    font-family:monospace;
+    font-size:28px;
+    color:white;
+
+    width:220px;
+    padding:15px;
+
+    border:4px solid #5b2f07;
+
+    background:#c9822b;
+
+    box-shadow:
+        6px 6px 0px #3a1c05,
+        inset -4px -4px 0px #9b5d1a,
+        inset 4px 4px 0px #e6a24a;
+
+    cursor:pointer;
+}
+
+/* hover effect */
+button:hover{
+    transform:translateY(3px);
+    box-shadow:
+        3px 3px 0px #3a1c05,
+        inset -4px -4px 0px #9b5d1a,
+        inset 4px 4px 0px #e6a24a;
+}
