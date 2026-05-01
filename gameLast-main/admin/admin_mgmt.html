@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tabula - Superadmin Dashboard</title>
+    <style>
+        /* Pixel-Type Container */
+        body {
+            background-color: #3a1c05;
+            font-family: 'Arial', sans-serif; /* Modern text for readability */
+            color: white;
+            padding: 50px;
+        }
+
+        .admin-panel {
+            background: #c9822b;
+            border: 6px solid #5b2f07;
+            padding: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 10px 10px 0px #000;
+        }
+
+        /* Pixel Title */
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px #5b2f07;
+        }
+
+        /* Modern Input Area */
+        .invite-section {
+            background: #9b5d1a;
+            padding: 20px;
+            border: 4px solid #5b2f07;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 10px;
+        }
+
+        input[type="email"] {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #5b2f07;
+            font-size: 16px;
+        }
+
+        /* Pixel Button */
+        .btn-pixel {
+            background: #4caf50;
+            color: white;
+            border: 4px solid #1e3a20;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 4px 4px 0px #1e3a20;
+        }
+
+        /* Clean Modern Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            color: #333;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th { background: #f4f4f4; text-transform: uppercase; font-size: 12px; color: #666; }
+
+        .status-pending { color: orange; font-weight: bold; }
+        .status-active { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="admin-panel">
+    <h1>SUPERADMIN CONSOLE</h1>
+
+    <div class="invite-section">
+        <input type="email" id="inviteEmail" placeholder="Enter user email to promote...">
+        <button class="btn-pixel" onclick="sendInvite()">SEND INVITE</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="userTable">
+            <tr>
+                <td>teacher.test@dyci.edu.ph</td>
+                <td>Admin</td>
+                <td class="status-pending">PENDING</td>
+                <td><button>Revoke</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function sendInvite() {
+        const email = document.getElementById('inviteEmail').value;
+        if(!email) return alert("Please enter an email");
+
+        // Here you would fetch("send_invite.php", ...) 
+        alert("Invite sent to " + email + "!");
+    }
+</script>
+
+</body>
+</html>
